@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Il tuo sito</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F6F1EC">
+<meta name="theme-color" content="#F5EFE4">
 <meta name="description" content="Questa pagina web è tua. Ti è stata regalata.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -3 28 28'%3E%3Cpath d='M12 0 24 10H0Z M12 9 24 19H0Z' fill='%2321170F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -3 28 28'%3E%3Cpath d='M12 0 24 10H0Z M12 9 24 19H0Z' fill='%2312291C'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Inter';src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:block}
 @font-face{font-family:'Inter Tight';src:url(fonts/inter-tight-800.woff2) format('woff2');font-weight:800;font-display:block}
-:root{--bg:#F6F1EC;--ink:#21170F}
+:root{--bg:#F5EFE4;--ink:#12291C;--red:#B3262E;--gold:#C9973B;--thread:#B8893A}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow:hidden;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 html:not(.fl) body{visibility:hidden}
@@ -32,12 +32,18 @@ section{position:absolute;left:0;width:100%;height:100lvh;overflow:hidden;backgr
 .who{position:absolute;white-space:nowrap;opacity:.7}
 html.port .who{display:none}
 
-/* lamps */
-.lamp{position:absolute;background-repeat:no-repeat}
-.lamp::before{content:'';position:absolute;bottom:calc(100% - 2px);height:3000px;left:var(--cx);transform:translateX(-50%);width:var(--cw);background:var(--cc)}
-.line-art{position:absolute}
+/* ornaments (drawn in SVG, hanging on a thread) */
+.lamp{position:absolute}
+.lamp>svg{display:block;width:100%;height:100%;overflow:visible}
+.lamp::before{content:'';position:absolute;bottom:calc(100% - 2px);height:3000px;left:50%;transform:translateX(-50%);width:var(--cw);background:var(--thread)}
+.sway{transform-box:view-box;transform-origin:100px 0;animation:sway var(--sd,6s) ease-in-out var(--sdl,0s) infinite alternate}
+.gift .sway{transform-origin:150px 0}
+@keyframes sway{from{transform:rotate(calc(var(--tilt,0deg) - var(--sa,2.2deg)))}to{transform:rotate(calc(var(--tilt,0deg) + var(--sa,2.2deg)))}}
+@media (prefers-reduced-motion:reduce){.sway{animation:none;transform:rotate(var(--tilt,0deg))}}
+.line-art{position:absolute;color:var(--ink)}
 .line-art svg{display:block;width:100%;height:100%;overflow:visible}
 .line-art::before{content:'';position:absolute;height:3000px;bottom:calc(100% - 1px);left:50%;transform:translateX(-50%);width:var(--lw);border-left:1.4px solid var(--ink);border-right:1.4px solid var(--ink)}
+#glitter{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11}
 html.port .lamp::before,html.port .line-art::before{-webkit-mask-image:linear-gradient(to bottom,transparent var(--ft),#000 calc(var(--ft) + 50px));mask-image:linear-gradient(to bottom,transparent var(--ft),#000 calc(var(--ft) + 50px))}
 
 /* giant words */
@@ -55,13 +61,16 @@ html.port .lamp::before,html.port .line-art::before{-webkit-mask-image:linear-gr
 .specsL{font-weight:700}
 .head{font-weight:600;letter-spacing:-.025em;line-height:1.15}
 #tick{font-variant-numeric:tabular-nums}
+.head .eur{color:var(--red)}
+.price{color:var(--red)}
+.sub3 b{color:var(--red)}
 .bul{position:absolute}
 .bul::before{content:'';position:absolute;width:var(--d);height:var(--d);border-radius:50%;background:var(--ink);left:calc(var(--d) * -3.2);top:.62em}
 .sub3 b{font-weight:700}
 
 /* buttons */
 .btn{position:absolute;display:flex;justify-content:space-between;align-items:center;gap:.6em;border:1.5px solid var(--ink);color:var(--ink);background:transparent;font-weight:700;letter-spacing:-.01em;text-decoration:none;transition:background .25s,color .25s;white-space:nowrap;user-select:none;-webkit-user-select:none}
-.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--red);border-color:var(--red);color:var(--bg)}
 .btn svg{flex:none;height:auto}
 .btn .code{font-variant-numeric:tabular-nums}
 
@@ -87,7 +96,7 @@ html.ready .intro-hide{opacity:1}
 <body>
 
 <div id="gate" hidden>
-  <svg class="glogo" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 0 24 10H0Z M12 9 24 19H0Z" fill="#21170F"/></svg>
+  <svg class="glogo" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 0 24 10H0Z M12 9 24 19H0Z" fill="#12291C"/></svg>
   <p class="kick">Hai ricevuto un regalo. Prima di aprirlo:</p>
   <h1>come ti<br>chiami?</h1>
   <form id="gform" autocomplete="off" novalidate>
@@ -97,16 +106,29 @@ html.ready .intro-hide{opacity:1}
   <p class="note">Serve solo a personalizzare il regalo. Resta nel tuo browser, non lo vede nessuno. Promesso.</p>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="g-red" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="#E8676A"/><stop offset=".45" stop-color="#B3262E"/><stop offset="1" stop-color="#4E0C12"/></radialGradient>
+  <radialGradient id="g-green" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="#6E9C76"/><stop offset=".45" stop-color="#2F5D3A"/><stop offset="1" stop-color="#0F2416"/></radialGradient>
+  <radialGradient id="g-gold" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="#F6DD9E"/><stop offset=".45" stop-color="#C9973B"/><stop offset="1" stop-color="#5E4110"/></radialGradient>
+  <radialGradient id="g-cream" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="#FFFFFB"/><stop offset=".5" stop-color="#EDE3D1"/><stop offset="1" stop-color="#9C8D74"/></radialGradient>
+  <radialGradient id="g-spec" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="g-cap" x1="0" x2="1"><stop offset="0" stop-color="#7A5A1E"/><stop offset=".35" stop-color="#F1D08A"/><stop offset=".6" stop-color="#C9973B"/><stop offset="1" stop-color="#5E4110"/></linearGradient>
+  <linearGradient id="g-rib" x1="0" x2="1"><stop offset="0" stop-color="#A8792A"/><stop offset=".45" stop-color="#EBC679"/><stop offset="1" stop-color="#A8792A"/></linearGradient>
+  <radialGradient id="g-shade" cx=".36" cy=".32" r=".78"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+  <clipPath id="c-ball"><circle cx="100" cy="150" r="97"/></clipPath>
+</defs></svg>
+<canvas id="glitter" aria-hidden="true"></canvas>
+
 <div id="stage">
 <div id="track">
 
   <!-- 1 · hero -->
   <section id="s0">
-    <div class="lamp intro-hide hero" data-k="L1" data-crop="q3"></div>
-    <div class="lamp intro-hide hero" data-k="L4" data-crop="q1"></div>
+    <div class="lamp intro-hide hero" data-k="L1" data-orn="cream"></div>
+    <div class="lamp intro-hide hero" data-k="L4" data-orn="gold"></div>
     <div class="giant" id="w0" data-word="regalo"></div>
-    <div class="lamp intro-hide hero" data-k="L2" data-crop="q2"></div>
-    <div class="lamp intro-hide hero" data-k="L3" data-crop="q0"></div>
+    <div class="lamp intro-hide hero" data-k="L2" data-orn="green"></div>
+    <div class="lamp intro-hide hero" data-k="L3" data-orn="red"></div>
     <div class="one price intro-hide rise" data-k="price"><sup>€</sup>0</div>
     <div class="txt intro-hide rise" data-k="copy0"><p><span class="nm">Tu</span>, questa pagina web è tua. Personale. Ti è stata regalata. Puoi farci quello che vuoi, ma probabilmente non è granché.</p></div>
     <a class="btn intro-hide fade" data-k="btn0" data-go="1" href="#">Scopri di più <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
@@ -114,12 +136,12 @@ html.ready .intro-hide{opacity:1}
 
   <!-- 2 · regalo -->
   <section id="s1">
-    <div class="lamp" data-k="B1" data-crop="q3"></div>
-    <div class="lamp" data-k="B2" data-crop="q2"></div>
-    <div class="lamp" data-k="C" data-crop="b"></div>
+    <div class="lamp" data-k="B1" data-orn="gold"></div>
+    <div class="lamp" data-k="B2" data-orn="green"></div>
+    <div class="lamp" data-k="C" data-orn="red" data-tilt="-13"></div>
     <div class="txt" data-k="copy1">
       <p>Il progetto esplora il regalo nella sua forma più essenziale: una cosa che non hai chiesto, che non ti serve e che non puoi nemmeno riciclare il prossimo Natale.</p>
-      <p>Ci sono delle lampade. Non sappiamo perché. Non sono in vendita e non fanno luce, ma danno una certa atmosfera. Più o meno.</p>
+      <p>Ci sono delle palline di Natale. Non sono appese a nessun albero e non sappiamo a cosa siano appese. Però danno una certa atmosfera. Più o meno.</p>
     </div>
     <div class="giant" id="w1" data-word="regalo"></div>
   </section>
@@ -128,23 +150,23 @@ html.ready .intro-hide{opacity:1}
   <section id="s2">
     <div class="txt" data-k="copy2"><p><span class="nm">Tu</span>, ecco il tuo regalo smontato pezzo per pezzo. È costruito per durare: l'hosting è gratis, quindi in teoria resterà online per sempre. Come le foto che non volevi.</p></div>
     <a class="btn" data-k="btn2" data-go="3" href="#">Lo voglio vero <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <div class="one specsL" data-k="specsL">Specifiche</div>
+    <div class="one specsL" data-k="specsL">Contenuto della confezione</div>
     <div class="txt bul" data-k="b1">1 pagina web<br>(una sola)</div>
     <div class="txt bul" data-k="b2">Il tuo nome<br>scritto enorme</div>
-    <div class="txt bul" data-k="b3">4 lampade<br>(decorative)</div>
+    <div class="txt bul" data-k="b3">4 palline<br>(senza albero)</div>
     <div class="txt bul" data-k="b4">0 funzioni<br>utili</div>
     <div class="txt bul" data-k="b5">100% inutile<br>(certificato)</div>
     <div class="txt bul" data-k="b6">Valore stimato<br>€ 0,00</div>
-    <div class="lamp" data-k="X" data-crop="c"></div>
+    <div class="lamp gift" data-k="X"></div>
   </section>
 
   <!-- 4 · sconto -->
   <section id="s3">
-    <div class="one head" data-k="head">Un sito vero,<br>tutto tuo, a €<span id="tick">600</span></div>
+    <div class="one head" data-k="head">Un sito vero,<br>tutto tuo, a <span class="eur">€<span id="tick">600</span></span></div>
     <a class="btn" data-k="btn3" id="copy" href="#" title="Copia il codice"><span class="code" id="code">SANTA-200</span><svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10.5h-1v-8h8v1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
     <div class="txt sub3" data-k="sub3"><p>Invece di €600: <b>€200 di sconto</b> Secret Santa, riservati a <span class="nm">te</span>, per un sito web vero fatto su misura. Tieni il codice e, per riscattarlo, trova chi ti ha fatto questo regalo. Indizio: è quello che nessuno conosceva.</p></div>
-    <div class="line-art" data-k="LA"><svg viewBox="0 0 306 300" fill="none" stroke="#21170F" stroke-linecap="round" stroke-linejoin="round"><path d="M151 -1V88M155 -1V88"/><path d="M145 88h16l2 12h-20Z"/><path d="M6 262C6 170 70 100 153 100C236 100 300 170 300 262"/><ellipse cx="153" cy="264" rx="149" ry="30"/><ellipse cx="153" cy="268" rx="138" ry="24"/></svg></div>
-    <div class="line-art" data-k="LB"><svg viewBox="0 0 306 300" fill="none" stroke="#21170F" stroke-linecap="round" stroke-linejoin="round"><path d="M151 -1V88M155 -1V88"/><path d="M145 88h16l2 12h-20Z"/><path d="M6 262C6 170 70 100 153 100C236 100 300 170 300 262"/><ellipse cx="153" cy="264" rx="149" ry="30"/><ellipse cx="153" cy="268" rx="138" ry="24"/></svg></div>
+    <div class="line-art" data-k="LA"><svg viewBox="0 0 306 300" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M151 -1V40M155 -1V40"/><ellipse cx="153" cy="47" rx="7" ry="8"/><path d="M138 55h30v18h-30Z"/><path d="M145 55v18M153 55v18M161 55v18"/><path d="M134 73h38v7h-38Z"/><circle cx="153" cy="177" r="105"/><path d="M50 160Q153 205 256 160"/><path d="M52 194Q153 239 254 194"/><path d="M98 95Q72 120 66 150"/></svg></div>
+    <div class="line-art" data-k="LB"><svg viewBox="0 0 306 300" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M151 -1V40M155 -1V40"/><ellipse cx="153" cy="47" rx="7" ry="8"/><path d="M138 55h30v18h-30Z"/><path d="M145 55v18M153 55v18M161 55v18"/><path d="M134 73h38v7h-38Z"/><circle cx="153" cy="177" r="105"/><path d="M50 160Q153 205 256 160"/><path d="M52 194Q153 239 254 194"/><path d="M98 95Q72 120 66 150"/></svg></div>
     <div class="giant" id="w3" data-word="sconto"></div>
   </section>
 
@@ -152,7 +174,7 @@ html.ready .intro-hide{opacity:1}
 </div>
 
 <template id="chrome">
-  <a class="logo" href="#" data-go="0" aria-label="Inizio"><svg viewBox="0 0 24 22"><path d="M12 0 24 10H0Z M12 9 24 19H0Z" fill="#21170F"/></svg></a>
+  <a class="logo" href="#" data-go="0" aria-label="Inizio"><svg viewBox="0 0 24 22"><path d="M12 0 24 10H0Z M12 9 24 19H0Z" fill="#12291C"/></svg></a>
   <nav class="nav"><a href="#" data-go="1">Il regalo</a><a href="#" data-go="2">Specifiche</a><a href="#" data-go="3">Sconto</a></nav>
   <a class="who" href="#" data-reset>Non sei <span class="nm">tu</span>?</a>
 </template>
@@ -166,33 +188,73 @@ const root = document.documentElement;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KEY = 'regalo-nome';
 
-/* ---------- assets ---------- */
-const HG = u => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(u)}&w=2048&q=85`;
-const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
-const IMG = {
-  a: HG(CF + 'hf_20261215_192941_a8fc605c-0e19-4dd4-bd85-4425a57e3fe1.png'),
-  b: HG(CF + 'hf_20261215_192943_f5325b01-3cc7-4b2d-902a-1f36fb60bbe0.png'),
-  c: HG(CF + 'hf_20261215_192945_54e7ccc1-eedc-4b01-9f5d-7701355abdce.png'),
+/* ---------- ornaments, drawn in SVG ---------- */
+const imgLoads = [];
+const T = 'stroke="url(#g-rib)" fill="none"';
+const EQ = 'M3 150Q100 192 197 150';
+const qp = (t, a, c, b) => (1 - t) * (1 - t) * a + 2 * t * (1 - t) * c + t * t * b;
+let gs = 7; const grnd = () => (gs = (gs * 9301 + 49297) % 233280) / 233280;
+const DECO = {
+  red: `<path d="${EQ}" ${T} stroke-width="10"/><path d="M6 124Q100 162 194 124M6 178Q100 216 194 178" stroke="#E9C77E" stroke-width="2.2" fill="none"/>`,
+  green: `<path d="${EQ}" stroke="#E9C77E" stroke-width="2" fill="none"/>` +
+    Array.from({ length: 13 }, (_, i) => { const t = i / 12; return `<circle cx="${qp(t, 3, 100, 197).toFixed(1)}" cy="${qp(t, 150, 192, 150).toFixed(1)}" r="5" fill="url(#g-cap)"/>`; }).join('') +
+    `<path d="M10 110Q100 146 190 110" stroke="#E9C77E" stroke-width="2" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>`,
+  gold: Array.from({ length: 70 }, () => `<circle cx="${(grnd() * 200).toFixed(1)}" cy="${(55 + grnd() * 195).toFixed(1)}" r="${(.7 + grnd() * 1.6).toFixed(2)}" fill="#FFF4D2" opacity="${(.35 + grnd() * .5).toFixed(2)}"/>`).join('') +
+    `<path d="${EQ}" stroke="#8A6420" stroke-width="3" fill="none" opacity=".6"/>`,
+  cream: `<path d="M100 53Q28 150 100 247M100 53Q172 150 100 247" stroke="#B3262E" stroke-width="6" fill="none"/><path d="${EQ}" stroke="#B3262E" stroke-width="7" fill="none"/><path d="M5 132Q100 172 195 132" stroke="#2F5D3A" stroke-width="2.5" fill="none"/>`,
 };
-// [image, x, y, w, h, naturalWidth, cx, cw, cordColour]
-const CROP = {
-  q0: ['a', 76, 4, 872, 849, 2048, .501, .0298, '#C88F6F'],
-  q1: ['a', 1100, 4, 872, 849, 2048, .501, .0298, '#D58767'],
-  q2: ['a', 76, 1028, 872, 849, 2048, .501, .0298, '#715849'],
-  q3: ['a', 1100, 1028, 872, 849, 2048, .501, .0298, '#CCBCAA'],
-  b:  ['b', 230, 0, 1515, 1294, 2048, .528, .0284, '#C58159'],
-  c:  ['c', 72, 0, 1212, 1956, 1360, .5, .0305, '#775540'],
-};
-const imgLoads = Object.values(IMG).map(src => new Promise(res => {
-  const i = new Image(); i.onload = i.onerror = res; i.src = src;
-}));
+const ornSVG = c => `<svg viewBox="0 0 200 250" aria-hidden="true"><g class="sway">
+<ellipse cx="100" cy="9" rx="6" ry="8" fill="none" stroke="#B8893A" stroke-width="2.4"/>
+<circle cx="100" cy="150" r="97" fill="url(#g-${c})"/>
+<g clip-path="url(#c-ball)">${DECO[c]}<circle cx="100" cy="150" r="97" fill="url(#g-shade)"/></g>
+<ellipse cx="64" cy="100" rx="30" ry="18" transform="rotate(-38 64 100)" fill="url(#g-spec)"/>
+<rect x="84" y="17" width="32" height="26" rx="3" fill="url(#g-cap)"/>
+<path d="M92 19v22M100 19v22M108 19v22" stroke="#5E4110" stroke-width="1.2" opacity=".45"/>
+<rect x="80" y="41" width="40" height="13" rx="5" fill="url(#g-cap)"/>
+</g></svg>`;
+const star = (x, y, r) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#C9973B"/>`;
+const giftSVG = `<svg viewBox="0 0 300 480" aria-hidden="true"><defs>
+<clipPath id="c-lt"><path d="M35 140 150 114 265 140 150 166Z"/></clipPath>
+<clipPath id="c-ll"><path d="M35 140 150 166V194L35 168Z"/></clipPath>
+<clipPath id="c-lr"><path d="M150 166 265 140V168L150 194Z"/></clipPath>
+<clipPath id="c-bl"><path d="M40 370 150 394V472L40 448Z"/></clipPath>
+<clipPath id="c-br"><path d="M150 394 260 370V448L150 472Z"/></clipPath>
+</defs><g class="sway">
+<path d="M150 0V44" stroke="#B8893A" fill="none" stroke-width="2"/>
+<path d="M146 57 120 100 133 96 139 107 154 61Z M154 57 180 100 167 96 161 107 146 61Z" fill="url(#g-rib)" stroke="#8A6420" stroke-width="1.2"/>
+<path d="M150 53C126 16 82 20 91 48C97 67 132 63 150 53Z M150 53C174 16 218 20 209 48C203 67 168 63 150 53Z" fill="url(#g-rib)" stroke="#8A6420" stroke-width="1.5"/>
+<path d="M150 53C132 32 106 30 104 44M150 53C168 32 194 30 196 44" stroke="#8A6420" stroke-width="1.2" fill="none" opacity=".5"/>
+<ellipse cx="150" cy="54" rx="11" ry="9" fill="#C9973B" stroke="#8A6420" stroke-width="1.5"/>
+<path d="M35 140 150 114 265 140 150 166Z" fill="#C8353D"/>
+<path d="M35 140 150 166V194L35 168Z" fill="#B3262E"/>
+<path d="M150 166 265 140V168L150 194Z" fill="#82161E"/>
+<g clip-path="url(#c-lt)"><path d="M92 127 208 153M208 127 92 153" stroke="url(#g-rib)" stroke-width="16"/></g>
+<g clip-path="url(#c-ll)"><path d="M92.5 130V200" stroke="#D9AE5C" stroke-width="16"/></g>
+<g clip-path="url(#c-lr)"><path d="M207.5 130V200" stroke="#A8792A" stroke-width="16"/></g>
+${star(70, 228, 9)}${star(98, 216, 6)}${star(204, 216, 6)}${star(232, 228, 9)}
+<g transform="rotate(-5 150 287)">
+<rect x="92" y="248" width="116" height="78" rx="4" fill="#FFFDF7" stroke="#12291C" stroke-width="1.5"/>
+<path d="M92 262H208" stroke="#12291C" stroke-width="1.2"/>
+<circle cx="102" cy="255" r="2.4" fill="#B3262E"/><circle cx="110" cy="255" r="2.4" fill="#C9973B"/><circle cx="118" cy="255" r="2.4" fill="#2F5D3A"/>
+<rect x="102" y="271" width="58" height="8" rx="1" fill="#12291C"/>
+<rect x="102" y="286" width="94" height="3" rx="1" fill="#12291C" opacity=".3"/>
+<rect x="102" y="294" width="80" height="3" rx="1" fill="#12291C" opacity=".3"/>
+<rect x="102" y="306" width="34" height="10" rx="1" fill="none" stroke="#B3262E" stroke-width="1.4"/>
+</g>
+<path d="M40 370 150 346 260 370 150 394Z" fill="#3E0A0F"/>
+<path d="M40 370 150 346 150 356 52 377Z" fill="#26060A" opacity=".6"/>
+<path d="M40 370 150 394V472L40 448Z" fill="#B3262E"/>
+<path d="M150 394 260 370V448L150 472Z" fill="#82161E"/>
+<g clip-path="url(#c-bl)"><path d="M95 340V480" stroke="#D9AE5C" stroke-width="16"/></g>
+<g clip-path="url(#c-br)"><path d="M205 340V480" stroke="#A8792A" stroke-width="16"/></g>
+</g></svg>`;
 
 /* ---------- design frames ---------- */
 const FR = {
   land: { W: 1440, H: 810,
     logo: [60, 36, 24], nav: [144, 34, 17, 40], who: [60, 36, 15],
-    lamp: { L1: [1076, 259, 302], L4: [1220, 620, 320], L2: [877, 443, 314], L3: [768, 783, 375],
-            B1: [1175, 190, 330, 14], B2: [1425, 905, 470, 18], C: [455, 576, 550], X: [997, 790, 447] },
+    lamp: { L1: [1076, 300, 230], L4: [1220, 620, 240], L2: [877, 443, 235], L3: [740, 783, 280],
+            B1: [1175, 200, 220, 14], B2: [1405, 905, 360, 18], C: [455, 576, 440], X: [997, 790, 447] },
     // [left, baseline, width, maxFontSize]
     word: { w0: [48, 424, 692, 330], w1: [36, 756, 1022, 290], w3: [44, 700, 1024, 260] },
     txt: { copy0: [190, 508, 330, 17, 26], copy1: [822, 199, 372, 17, 27], copy2: [133, 175, 420, 18, 27],
@@ -204,8 +266,8 @@ const FR = {
     line: { LA: [909, 330, 306], LB: [1202, 234, 228] } },
   port: { W: 390, H: 844,
     logo: [20, 22, 20], nav: [64, 22, 13, 15], who: null,
-    lamp: { L1: [318, 150, 104], L4: [332, 322, 112], L2: [200, 240, 128], L3: [218, 424, 172],
-            B1: [338, 110, 150, 10], B2: [392, 800, 210, 12], C: [225, 372, 300], X: [250, 428, 196] },
+    lamp: { L1: [318, 165, 80], L4: [332, 322, 86], L2: [160, 240, 100], L3: [218, 424, 130],
+            B1: [338, 120, 110, 10], B2: [380, 800, 170, 12], C: [225, 372, 240], X: [250, 428, 196] },
     word: { w0: [16, 530, 358, 170], w1: [12, 790, 366, 125], w3: [12, 805, 366, 125] },
     txt: { copy0: [20, 610, 350, 15, 22], copy1: [20, 410, 350, 14, 21], copy2: [20, 452, 350, 14, 21],
            b1: [34, 672, 100, 12, 17], b2: [154, 672, 100, 12, 17], b3: [274, 672, 100, 12, 17],
@@ -225,11 +287,12 @@ sections.forEach((s, i) => {
   if (i === 0) $('nav', c).classList.add('intro-hide', 'fade');
   s.prepend(c);
 });
-$$('.lamp').forEach(el => {
-  const c = CROP[el.dataset.crop];
-  el.style.backgroundImage = `url("${IMG[c[0]]}")`;
-  el.style.setProperty('--cx', c[6] * 100 + '%');
-  el.style.setProperty('--cc', c[8]);
+$$('.lamp').forEach((el, i) => {
+  el.innerHTML = el.classList.contains('gift') ? giftSVG : ornSVG(el.dataset.orn);
+  el.style.setProperty('--sd', (4.6 + (i * 0.73) % 2.4).toFixed(2) + 's');
+  el.style.setProperty('--sdl', (-(i * 1.37) % 4).toFixed(2) + 's');
+  el.style.setProperty('--sa', el.classList.contains('gift') ? '0.8deg' : (1.6 + (i % 3) * .5) + 'deg');
+  if (el.dataset.tilt) el.style.setProperty('--tilt', el.dataset.tilt + 'deg');
 });
 const W0 = $('#w0'), W1 = $('#w1'), W3 = $('#w3');
 const WORDS = [W0, W1, null, W3];
@@ -277,14 +340,13 @@ function layout() {
   });
 
   $$('.lamp').forEach(e => {
-    const a = F.lamp[e.dataset.k], c = CROP[e.dataset.crop];
-    const w = a[2] * S, k = w / c[3], h = c[4] * k, top = a[1] * Y - h;
+    const a = F.lamp[e.dataset.k], gift = e.classList.contains('gift');
+    const w = a[2] * S, h = w * (gift ? 1.6 : 1.25), top = a[1] * Y - h;
     Object.assign(e.style, {
       width: px(w), height: px(h), left: px(a[0] * X - w / 2), top: px(top),
-      backgroundSize: `${c[5] * k}px auto`, backgroundPosition: `${-c[1] * k}px ${-c[2] * k}px`,
       filter: a[3] ? `blur(${a[3] * S}px)` : 'none',
     });
-    e.style.setProperty('--cw', px(Math.max(1.5, c[7] * w)));
+    e.style.setProperty('--cw', px(Math.max(1.2, w * (gift ? .0067 : .009))));
     e.style.setProperty('--ft', px(3000 - top + 58 * Y));
   });
 
@@ -534,6 +596,35 @@ function intro() {
   }, 3300);
 }
 
+/* ---------- glitter ---------- */
+function glitter() {
+  if (RM) return;
+  const cv = $('#glitter'), ctx = cv.getContext('2d');
+  let dpr = 1; const P = [];
+  const mk = init => ({ x: Math.random() * innerWidth, y: init ? Math.random() * innerHeight : -8,
+    r: .7 + Math.random() * 1.7, v: 10 + Math.random() * 22, ph: Math.random() * 6.28, sw: 5 + Math.random() * 14,
+    c: Math.random() < .72 ? '201,151,59' : '179,38,46', a: .25 + Math.random() * .4 });
+  const size = () => {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    const n = Math.round(Math.min(70, innerWidth * innerHeight / 20000));
+    while (P.length < n) P.push(mk(true)); P.length = n;
+  };
+  let last = performance.now();
+  const f = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P) {
+      p.y += p.v * dt; p.ph += dt * .8;
+      if (p.y > innerHeight + 8) Object.assign(p, mk(false));
+      ctx.fillStyle = `rgba(${p.c},${(p.a * (.55 + .45 * Math.sin(p.ph * 3))).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(p.x + Math.sin(p.ph) * p.sw, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(f);
+  };
+  size(); addEventListener('resize', size); requestAnimationFrame(f);
+}
+
 /* ---------- boot ---------- */
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function start(name) {
@@ -555,6 +646,7 @@ const fontsReady = Promise.race([
 
 fontsReady.then(() => {
   root.classList.add('fl');
+  glitter();
   const q = new URLSearchParams(location.search);
   let saved = '';
   try { saved = localStorage.getItem(KEY) || ''; } catch (_) {}
