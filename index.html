@@ -144,7 +144,6 @@ html.ready .intro-hide{opacity:1}
     <div class="giant" id="w0" data-word="regalo"></div>
     <div class="lamp intro-hide hero" data-k="L2" data-orn="green"></div>
     <div class="lamp intro-hide hero" data-k="L3" data-orn="red"></div>
-    <a class="sticker intro-hide" data-k="stk" data-go="3" href="#" aria-label="Vai allo sconto: 200 euro sul tuo sito vero"><span class="stw"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon class="burst"/></svg><span class="st"><b>−€200</b><small>sul tuo sito<br>vero</small></span></span></a>
     <div class="txt intro-hide rise" data-k="copy0"><p><span class="nm">Tu</span>, questa pagina web è tua. Personale. Ti è stata regalata. Puoi farci quello che vuoi, ma probabilmente non è granché. <strong>Però in fondo c’è una sorpresa vera.</strong></p></div>
     <a class="hint intro-hide fade" data-k="hint" data-go="1" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Scorri giù e apri la confezione</a>
     <a class="btn intro-hide fade" data-k="btn0" data-go="1" href="#">Apri la confezione <svg viewBox="0 0 16 16"><path d="M8 2v11M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
@@ -162,6 +161,7 @@ html.ready .intro-hide{opacity:1}
     <div class="txt bul" data-k="b5">100% inutile<br>(certificato)</div>
     <div class="txt bul" data-k="b6">Valore stimato<br>€ 0,00</div>
     <div class="lamp gift" data-k="X"></div>
+    <a class="sticker" data-k="stk" data-go="3" href="#" aria-label="Vai allo sconto: 200 euro sul tuo sito vero"><span class="stw"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon class="burst"/></svg><span class="st"><b>−€200</b><small>sul tuo sito<br>vero</small></span></span></a>
   </section>
 
   <!-- 3 · regalo -->
@@ -273,14 +273,14 @@ const FR = {
             B1: [1175, 200, 220, 14], B2: [1405, 905, 360, 18], C: [455, 576, 440], X: [997, 790, 447] },
     // [left, baseline, width, maxFontSize]
     word: { w0: [48, 424, 692, 330], w1: [36, 756, 1022, 290], w3: [44, 700, 1024, 260] },
-    txt: { copy0: [190, 488, 330, 17, 26], copy1: [822, 199, 372, 17, 27], copy2: [133, 130, 440, 18, 27],
+    txt: { copy0: [58, 488, 420, 17, 26], copy1: [822, 199, 372, 17, 27], copy2: [133, 130, 440, 18, 27],
            b1: [149, 356, 185, 19, 27], b2: [356, 356, 185, 19, 27], b3: [563, 356, 185, 19, 27],
            b4: [149, 452, 185, 19, 27], b5: [356, 452, 185, 19, 27], b6: [563, 452, 185, 19, 27],
            sub3: [109, 336, 470, 16, 25] },
-    btn: { btn0: [190, 672, 226, 48, 18], btn2: [133, 572, 390, 54, 18], btn3: [109, 258, 300, 48, 18] },
+    btn: { btn0: [58, 672, 226, 48, 18], btn2: [133, 572, 390, 54, 18], btn3: [109, 258, 300, 48, 18] },
     one: { specsL: [133, 276, 36], head: [108, 112, 46] },
     line: { LA: [909, 330, 306], LB: [1202, 234, 228] },
-    stk: [40, 522, 136], hint: [192, 752, 14] },
+    stk: [572, 528, 140], hint: [60, 752, 14] },
   port: { W: 390, H: 844,
     logo: [20, 22, 20], nav: [64, 22, 13, 15], who: null,
     lamp: { L1: [318, 165, 80], L4: [332, 322, 86], L2: [160, 240, 100], L3: [218, 424, 130],
@@ -293,7 +293,7 @@ const FR = {
     btn: { btn0: [20, 712, 206, 44, 16], btn2: [20, 722, 350, 46, 14], btn3: [20, 488, 260, 44, 15] },
     one: { specsL: [20, 550, 22], head: [20, 402, 27] },
     line: { LA: [292, 380, 170], LB: [226, 205, 90] },
-    stk: [266, 688, 104], hint: [22, 784, 12] },
+    stk: [22, 232, 108], hint: [22, 784, 12] },
 };
 
 /* ---------- DOM setup ---------- */
@@ -497,6 +497,9 @@ function enter(to, dir) {
       { duration: 2400, delay: 900, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' });
   }
   if (to === 1 && !RM) {
+    $$('#s1 .sticker').forEach(e => { e.getAnimations().forEach(a => a.cancel());
+      e.animate([{ opacity: 0, transform: 'scale(0) rotate(-40deg)' }, { opacity: 1, transform: 'none' }],
+        { duration: 600, delay: 1800, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' }); });
     $$('#s1 .bul').forEach((b, i) => {
       b.getAnimations().forEach(a => a.cancel());
       b.animate([{ opacity: 0, transform: `translateY(${14 * S}px)` }, { opacity: 1, transform: 'none' }],
@@ -615,8 +618,6 @@ function intro() {
     e.animate([{ transform: `translateY(${-(r.bottom + 40)}px)` }, { transform: 'none' }],
       { duration: 850, delay, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'backwards' });
   });
-  $$('#s0 .sticker').forEach(e => e.animate([{ opacity: 0, transform: 'scale(0) rotate(-40deg)' }, { opacity: 1, transform: 'none' }],
-    { duration: 600, delay: 3000, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' }));
   $$('#s0 .rise').forEach(e => e.animate([{ opacity: 0, transform: `translateY(${10 * S}px)` }, { opacity: 1, transform: 'none' }],
     { duration: 400, delay: 2200, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }));
   setTimeout(() => {
