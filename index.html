@@ -56,13 +56,26 @@ html.port .lamp::before,html.port .line-art::before{-webkit-mask-image:linear-gr
 .txt{position:absolute}
 .txt p+p{margin-top:var(--pg)}
 .one{position:absolute;white-space:nowrap}
-.price{font-weight:700;letter-spacing:-.02em}
-.price sup{font-size:.5em;position:relative;top:-.75em;vertical-align:baseline;margin-right:.06em}
+/* discount sticker + scroll hint (hero) */
+.sticker{position:absolute;display:block;text-decoration:none;color:var(--bg)}
+.stw{position:absolute;inset:0;display:block;transform:rotate(-10deg);animation:wob 3.2s ease-in-out infinite alternate;transition:scale .25s}
+.sticker:hover .stw{scale:1.07}
+.stw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .06em .12em rgba(18,41,28,.25))}
+.burst{fill:var(--red)}
+.st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1}
+.st b{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:1.2em;letter-spacing:-.035em}
+.st small{font-size:.62em;font-weight:600;line-height:1.15;margin-top:.35em;opacity:.92}
+@keyframes wob{from{transform:rotate(-13deg)}to{transform:rotate(-7deg)}}
+.hint{position:absolute;display:flex;align-items:center;gap:.5em;white-space:nowrap;text-decoration:none;font-weight:500;color:var(--ink);opacity:.75}
+.hint svg{width:1.1em;height:1.1em;flex:none;animation:bob 1.4s ease-in-out infinite}
+.hint:hover{opacity:1}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.stw,.hint svg{animation:none}}
+[data-k="copy0"] strong{font-weight:700;color:var(--red)}
 .specsL{font-weight:700}
 .head{font-weight:600;letter-spacing:-.025em;line-height:1.15}
 #tick{font-variant-numeric:tabular-nums}
 .head .eur{color:var(--red)}
-.price{color:var(--red)}
 .sub3 b{color:var(--red)}
 .bul{position:absolute}
 .bul::before{content:'';position:absolute;width:var(--d);height:var(--d);border-radius:50%;background:var(--ink);left:calc(var(--d) * -3.2);top:.62em}
@@ -129,9 +142,10 @@ html.ready .intro-hide{opacity:1}
     <div class="giant" id="w0" data-word="regalo"></div>
     <div class="lamp intro-hide hero" data-k="L2" data-orn="green"></div>
     <div class="lamp intro-hide hero" data-k="L3" data-orn="red"></div>
-    <div class="one price intro-hide rise" data-k="price"><sup>€</sup>0</div>
-    <div class="txt intro-hide rise" data-k="copy0"><p><span class="nm">Tu</span>, questa pagina web è tua. Personale. Ti è stata regalata. Puoi farci quello che vuoi, ma probabilmente non è granché.</p></div>
-    <a class="btn intro-hide fade" data-k="btn0" data-go="1" href="#">Scopri di più <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="sticker intro-hide" data-k="stk" data-go="3" href="#" aria-label="Vai allo sconto: 200 euro sul tuo sito vero"><span class="stw"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon class="burst"/></svg><span class="st"><b>−€200</b><small>sul tuo sito<br>vero</small></span></span></a>
+    <div class="txt intro-hide rise" data-k="copy0"><p><span class="nm">Tu</span>, questa pagina web è tua. Personale. Ti è stata regalata. Puoi farci quello che vuoi, ma probabilmente non è granché. <strong>Però in fondo c’è una sorpresa vera.</strong></p></div>
+    <a class="hint intro-hide fade" data-k="hint" data-go="1" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Scorri giù: lo sconto è in fondo</a>
+    <a class="btn intro-hide fade" data-k="btn0" data-go="1" href="#">Scopri il regalo <svg viewBox="0 0 16 16"><path d="M8 2v11M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </section>
 
   <!-- 2 · regalo -->
@@ -257,25 +271,27 @@ const FR = {
             B1: [1175, 200, 220, 14], B2: [1405, 905, 360, 18], C: [455, 576, 440], X: [997, 790, 447] },
     // [left, baseline, width, maxFontSize]
     word: { w0: [48, 424, 692, 330], w1: [36, 756, 1022, 290], w3: [44, 700, 1024, 260] },
-    txt: { copy0: [190, 508, 330, 17, 26], copy1: [822, 199, 372, 17, 27], copy2: [133, 175, 420, 18, 27],
+    txt: { copy0: [190, 488, 330, 17, 26], copy1: [822, 199, 372, 17, 27], copy2: [133, 175, 420, 18, 27],
            b1: [147, 540, 170, 16, 24], b2: [333, 540, 170, 16, 24], b3: [538, 540, 170, 16, 24],
            b4: [147, 652, 170, 16, 24], b5: [333, 652, 170, 16, 24], b6: [538, 652, 170, 16, 24],
            sub3: [109, 336, 470, 16, 25] },
-    btn: { btn0: [190, 662, 178, 48, 18], btn2: [133, 355, 200, 48, 18], btn3: [109, 258, 300, 48, 18] },
-    one: { price: [58, 505, 28], specsL: [133, 490, 18], head: [108, 112, 46] },
-    line: { LA: [909, 330, 306], LB: [1202, 234, 228] } },
+    btn: { btn0: [190, 672, 196, 48, 18], btn2: [133, 355, 200, 48, 18], btn3: [109, 258, 300, 48, 18] },
+    one: { specsL: [133, 490, 18], head: [108, 112, 46] },
+    line: { LA: [909, 330, 306], LB: [1202, 234, 228] },
+    stk: [40, 522, 136], hint: [192, 752, 14] },
   port: { W: 390, H: 844,
     logo: [20, 22, 20], nav: [64, 22, 13, 15], who: null,
     lamp: { L1: [318, 165, 80], L4: [332, 322, 86], L2: [160, 240, 100], L3: [218, 424, 130],
             B1: [338, 120, 110, 10], B2: [380, 800, 170, 12], C: [225, 372, 240], X: [250, 428, 196] },
     word: { w0: [16, 530, 358, 170], w1: [12, 790, 366, 125], w3: [12, 805, 366, 125] },
-    txt: { copy0: [20, 610, 350, 15, 22], copy1: [20, 410, 350, 14, 21], copy2: [20, 452, 350, 14, 21],
+    txt: { copy0: [20, 578, 350, 15, 22], copy1: [20, 410, 350, 14, 21], copy2: [20, 452, 350, 14, 21],
            b1: [34, 672, 100, 12, 17], b2: [154, 672, 100, 12, 17], b3: [274, 672, 100, 12, 17],
            b4: [34, 740, 100, 12, 17], b5: [154, 740, 100, 12, 17], b6: [274, 740, 100, 12, 17],
            sub3: [20, 552, 350, 13, 19] },
-    btn: { btn0: [20, 722, 156, 44, 16], btn2: [20, 560, 170, 44, 15], btn3: [20, 488, 260, 44, 15] },
-    one: { price: [20, 570, 22], specsL: [20, 642, 15], head: [20, 402, 27] },
-    line: { LA: [292, 380, 170], LB: [226, 205, 90] } },
+    btn: { btn0: [20, 712, 176, 44, 16], btn2: [20, 560, 170, 44, 15], btn3: [20, 488, 260, 44, 15] },
+    one: { specsL: [20, 642, 15], head: [20, 402, 27] },
+    line: { LA: [292, 380, 170], LB: [226, 205, 90] },
+    stk: [266, 688, 104], hint: [22, 784, 12] },
 };
 
 /* ---------- DOM setup ---------- */
@@ -294,6 +310,10 @@ $$('.lamp').forEach((el, i) => {
   el.style.setProperty('--sa', el.classList.contains('gift') ? '0.8deg' : (1.6 + (i % 3) * .5) + 'deg');
   if (el.dataset.tilt) el.style.setProperty('--tilt', el.dataset.tilt + 'deg');
 });
+$$('.burst').forEach(pl => pl.setAttribute('points', Array.from({ length: 48 }, (_, i) => {
+  const a = i / 48 * Math.PI * 2, r = i % 2 ? 46 : 50;
+  return (50 + r * Math.cos(a)).toFixed(2) + ',' + (50 + r * Math.sin(a)).toFixed(2);
+}).join(' ')));
 const W0 = $('#w0'), W1 = $('#w1'), W3 = $('#w3');
 const WORDS = [W0, W1, null, W3];
 const STATE = { in: 'none', up: 'translateY(-105%)', down: 'translateY(105%)' };
@@ -381,6 +401,12 @@ function layout() {
     });
     $('svg', e).style.width = px(Math.max(13, 16 * S));
   });
+
+  $$('.sticker').forEach(e => {
+    const [x, y, d] = F.stk, D = d * S;
+    place(e, x, y); Object.assign(e.style, { width: px(D), height: px(D), fontSize: px(Math.max(11, D * .2)) });
+  });
+  $$('.hint').forEach(e => { place(e, F.hint[0], F.hint[1]); e.style.fontSize = px(Math.max(12, F.hint[2] * S)); });
 
   WORDS.forEach((g, i) => g && layoutWord(g, F.word[g.id]));
   render();
@@ -587,6 +613,8 @@ function intro() {
     e.animate([{ transform: `translateY(${-(r.bottom + 40)}px)` }, { transform: 'none' }],
       { duration: 850, delay, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'backwards' });
   });
+  $$('#s0 .sticker').forEach(e => e.animate([{ opacity: 0, transform: 'scale(0) rotate(-40deg)' }, { opacity: 1, transform: 'none' }],
+    { duration: 600, delay: 3000, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' }));
   $$('#s0 .rise').forEach(e => e.animate([{ opacity: 0, transform: `translateY(${10 * S}px)` }, { opacity: 1, transform: 'none' }],
     { duration: 400, delay: 2200, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }));
   setTimeout(() => {
